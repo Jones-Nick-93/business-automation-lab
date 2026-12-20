@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/agent-control-plane/receipt.schema.json",
+  "title": "ExecutionReceipt",
+  "type": "object",
+  "required": ["receipt_version", "receipt_id", "task_id", "outcome", "actor", "created_at", "checks", "usage", "artifacts"],
+  "properties": {
+    "receipt_version": {"const": 1},
+    "receipt_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "outcome": {"enum": ["done", "quarantined", "failed"]},
+    "actor": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "checks": {"type": "array", "items": {"type": "string"}},
+    "usage": {"type": "object"},
+    "artifacts": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,33 @@
+version = 1
+provider_dispatch_enabled = false
+shadow_provider_calls_enabled = false
+max_autonomous_attempts = 3
+
+autonomous_actions = [
+  "read_supplied_artifacts",
+  "external_read_only_research",
+  "produce_structured_output",
+  "run_approved_check",
+  "summarize_output"
+]
+
+approval_required_actions = [
+  "modify_code",
+  "install_dependency",
+  "deploy",
+  "restart_service",
+  "modify_secret",
+  "change_schema",
+  "merge",
+  "publish",
+  "send_message",
+  "execute_payment",
+  "move_money"
+]
+
+denied_actions = [
+  "grant_own_permissions",
+  "increase_own_budget",
+  "weaken_validation",
+  "bypass_approval"
+]

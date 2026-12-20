@@ -1,0 +1,57 @@
+version = 1
+
+[[routes]]
+id = "small-bounded"
+task_kinds = ["small-edit"]
+complexities = ["low"]
+risks = ["low"]
+frequencies = ["*"]
+latencies = ["*"]
+model = "demo-efficient-model"
+reasoning_effort = "low"
+max_agents = 0
+max_retries = 1
+verification_required = true
+escalation_triggers = ["failed-verification"]
+
+[[routes]]
+id = "high-risk-audit"
+task_kinds = ["model-review"]
+complexities = ["*"]
+risks = ["high"]
+frequencies = ["*"]
+latencies = ["*"]
+model = "demo-review-model"
+reasoning_effort = "high"
+max_agents = 1
+max_retries = 1
+verification_required = true
+escalation_triggers = ["material-uncertainty"]
+
+[[routes]]
+id = "high-risk-floor"
+task_kinds = ["*"]
+complexities = ["*"]
+risks = ["high"]
+frequencies = ["*"]
+latencies = ["*"]
+model = "demo-review-model"
+reasoning_effort = "high"
+max_agents = 1
+max_retries = 1
+verification_required = true
+escalation_triggers = ["failed-verification"]
+
+[[routes]]
+id = "safe-fallback"
+task_kinds = ["*"]
+complexities = ["*"]
+risks = ["*"]
+frequencies = ["*"]
+latencies = ["*"]
+model = "demo-standard-model"
+reasoning_effort = "medium"
+max_agents = 0
+max_retries = 1
+verification_required = true
+escalation_triggers = ["failed-verification"]

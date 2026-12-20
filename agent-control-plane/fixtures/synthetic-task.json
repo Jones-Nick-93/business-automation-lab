@@ -1,0 +1,31 @@
+{
+  "packet_version": 1,
+  "task_id": "synthetic-order-001",
+  "mission_id": "synthetic-service-desk",
+  "objective": "Extract order status facts from supplied synthetic records.",
+  "role": "worker",
+  "idempotency_key": "synthetic-order-001-v1",
+  "dependencies": [],
+  "sensitivity": "sanitized",
+  "risk": "low",
+  "autonomous_allowed": true,
+  "approval_required": false,
+  "authority": {
+    "requested_actions": [
+      "read_supplied_artifacts",
+      "produce_structured_output"
+    ]
+  },
+  "acceptance": [
+    "Every claim references a synthetic record identifier.",
+    "Record timestamp is present.",
+    "Facts and inferences are separated."
+  ],
+  "budget": {
+    "max_attempts": 2,
+    "lease_seconds": 300,
+    "max_input_tokens": 12000,
+    "max_output_tokens": 1800,
+    "max_cost_usd": 0.15
+  }
+}
